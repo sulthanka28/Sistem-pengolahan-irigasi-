@@ -15,17 +15,6 @@ Aplikasi web interaktif (satu file HTML, tanpa build) untuk mensimulasikan dan m
 SAR = Na⁺ / √((Ca²⁺ + Mg²⁺) / 2), dengan konsentrasi dalam meq/L.
 Berat ekivalen: Na = 23, Ca = 20, Mg = 12,15.
 
-## Menjalankan
-
-Buka `index.html` di browser. Atau jalankan server lokal:
-
-```bash
-python3 -m http.server 8000
-# lalu buka http://localhost:8000
-```
-
-Three.js (r128) dimuat dari cdnjs, jadi tampilan 3D membutuhkan koneksi internet.
-
 ## Catatan model
 
 Ini model edukatif yang disederhanakan, bukan alat desain. Asumsi: recovery RO 75%, air bersalinitas rendah TDS 150 mg/L dan EC 230 µS/cm, serta penurunan TDS sekitar 7% pada pra-olah Jalur A/B. Ambang status memakai penyederhanaan pedoman FAO (EC 0,7 dan 3 dS/m; SAR 3 dan 9).
