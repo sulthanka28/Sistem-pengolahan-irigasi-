@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi Pengolahan Air Irigasi</title>
+<meta name="claude:search" content="Simulator interaktif pengolahan air irigasi: reverse osmosis, blending, gipsum, dan sistem terintegrasi. Menghitung TDS, EC, Na, Cl, Ca, Mg dan SAR sebelum dan sesudah pengolahan, dengan diagram alir 2D dan fasilitas 3D yang bisa diputar. Tampilan dashboard teknik lingkungan biru dan hijau.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f8;--pn:#fff;--tx:#0f172a;--mt:#5b6b82;--bd:#d6dfeb;--ac:#0284c7;--ok:#16a34a;--wn:#d97706;--bad:#dc2626;--cv:#f6f9fc;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1120;--pn:#111b2e;--tx:#e5edf8;--mt:#92a3bb;--bd:#24344f;--ac:#38bdf8;--ok:#4ade80;--wn:#fbbf24;--bad:#f87171;--cv:#0c1525;--sh:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1120;--pn:#111b2e;--tx:#e5edf8;--mt:#92a3bb;--bd:#24344f;--ac:#38bdf8;--ok:#4ade80;--wn:#fbbf24;--bad:#f87171;--cv:#0c1525;--sh:0 6px 20px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(120deg,#0369a1,#0891b2 55%,#16a34a);color:#fff;padding:20px 16px 56px}
+.hero h1{margin:0;font-size:22px;letter-spacing:-.01em}.hero p{margin:4px 0 0;opacity:.92;font-size:13px;max-width:760px}
+.hero .how{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hero .how span{background:rgba(255,255,255,.16);border-radius:99px;padding:3px 11px;font-size:12px}
+.main{max-width:1280px;margin:-40px auto 0;padding:0 14px 28px}
+.sub{color:var(--mt);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:10px 12px;border-radius:12px;box-shadow:var(--sh);font-weight:600}
+.tabs button small{font-weight:400;opacity:.75;font-size:11px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--pn);color:var(--tx);border-radius:10px;padding:6px 12px;transition:.15s}
+button:hover{border-color:var(--ac)}
+button.on{background:linear-gradient(135deg,#0284c7,#0891b2);color:#fff;border-color:transparent}
+.mdesc{margin:10px 0;padding:10px 14px;border-radius:12px;background:var(--pn);border:1px solid var(--bd);border-left:5px solid var(--ac);box-shadow:var(--sh)}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:var(--sh);border-top:5px solid var(--kc)}
+.k h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.km{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.km b{display:block;font-size:20px;line-height:1.1}.km span{font-size:11px;color:var(--mt)}.km i{font-style:normal;font-size:11px;font-weight:600}
+.layout{display:grid;gap:12px;grid-template-columns:1fr}
+[hidden]{display:none!important}
+.hi{max-width:1280px;margin:0 auto}.ht{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.main{position:relative;z-index:2}body[data-ui=desktop]{min-width:1000px}.uibtn{flex:none;white-space:nowrap;background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.55);font-size:12px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.tb>button{margin-bottom:10px}
+#w2{touch-action:none;overflow:auto}
+body.fsl{overflow:hidden}body.fsl #fab{display:none}
+#viz.fs{position:fixed;inset:0;z-index:100;border-radius:0;display:flex;flex-direction:column;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px));overflow:auto}
+#viz.fs #v3{height:auto;flex:1;min-height:300px}#viz.fs .wrap{flex:1;min-height:0}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;border-radius:99px;padding:12px 18px;background:#0284c7;color:#fff;border:0;box-shadow:var(--sh);font-weight:700}
+body[data-ui=desktop] .main{min-width:980px}
+body[data-ui=desktop] .layout{grid-template-columns:320px 1fr}
+body[data-ui=desktop] #ctl{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+body[data-ui=desktop] #fab{display:none}
+body[data-ui=mobile] .layout{grid-template-columns:1fr}
+body[data-ui=mobile] #ctl{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:72vh;overflow:auto;border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .25s;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body[data-ui=mobile] #ctl.open{transform:none}
+body[data-ui=mobile] .tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+body[data-ui=mobile] .tabs button{flex:0 0 66%;scroll-snap-align:start;min-height:58px}
+body[data-ui=mobile] #kpi{grid-template-columns:1fr}
+body[data-ui=mobile] #v3{height:58vh}
+body[data-ui=mobile] button{min-height:40px}
+body[data-ui=mobile] .row input[type=range]{height:32px}
+body[data-ui=mobile] .main{padding-bottom:96px}
+body[data-ui=mobile] .hero h1{font-size:19px}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:var(--sh)}
+h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ac)}
+.g{margin-bottom:12px;border-bottom:1px dashed var(--bd);padding-bottom:10px}.g:last-child{border:0}
+.g button{margin:3px 4px 0 0;font-size:12px;padding:4px 9px}
+.row{display:grid;grid-template-columns:1fr 84px;gap:2px 8px;align-items:center;margin:7px 0}
+.row label{font-size:12px;grid-column:1/3;color:var(--tx);font-weight:500}
+.row input[type=range]{width:100%;accent-color:var(--ac)}
+.row input[type=number]{width:84px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 6px}
+.tg{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;padding:6px 8px;background:var(--bg);border-radius:8px}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px;margin-bottom:10px}.seg button{border:0;background:transparent}.seg button.on{box-shadow:var(--sh)}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:var(--mt)}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.wrap{overflow-x:auto;background:var(--cv);border-radius:10px;border:1px solid var(--bd)}
+canvas{display:block}
+#v3{position:relative;height:500px;background:radial-gradient(circle at 50% 30%,var(--cv),var(--bg));border-radius:10px;border:1px solid var(--bd);overflow:hidden;touch-action:none}
+#v3 .lb{position:absolute;transform:translate(-50%,-100%);background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:3px 6px;font-size:10px;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:.94;box-shadow:var(--sh)}
+.zb{position:absolute;right:8px;top:8px;display:flex;gap:4px;z-index:2}.zb button{width:34px;height:34px;padding:0}
+.warn{background:rgba(220,38,38,.08);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:12.5px}
+.info{border-color:var(--ac);color:var(--tx);background:rgba(2,132,199,.08)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+td,th{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:right}td:first-child,th:first-child{text-align:left}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:11px;font-weight:700}
+.fin{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.fin>div{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--cv)}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hi"><div class="ht"><div><h1>💧 Simulasi Pengolahan Air Irigasi</h1><p>Lihat bagaimana TDS, EC, Na⁺, Cl⁻, Ca²⁺, Mg²⁺ dan SAR berubah di setiap tahap pengolahan. SAR = Na / √((Ca+Mg)/2), dalam meq/L.</p></div><button class="uibtn" id="ui">Mode</button></div><div class="how"><span>① Pilih metode</span><span>② Atur kualitas air &amp; proses</span><span>③ Baca hasil &amp; klik unit untuk detail</span></div></div></div>
+<div class="main">
+<div class="tabs" id="modes"></div>
+<div class="mdesc" id="mdesc"></div>
+<div id="kpi"></div>
+<div class="layout">
+<aside class="card" id="ctl"><h3>⚙ Panel Kontrol</h3><div id="pre" class="g"></div></aside>
+<div class="stack">
+ <div class="card" id="viz"><div class="tb"><div class="seg"><button id="b2" class="on">▦ Diagram 2D</button><button id="b3">◈ Fasilitas 3D</button></div><div class="seg" id="zb2"><button id="z2o">－</button><button id="z2i">＋</button></div><button id="fsb">⛶ Layar penuh</button></div><div class="wrap" id="w2"><canvas id="c2"></canvas></div><div id="v3" hidden><div class="zb"><button id="zi">＋</button><button id="zo">－</button></div></div>
+ <div class="leg"><span><i style="background:#8b5a2b"></i>Air keruh</span><span><i style="background:#38bdf8"></i>Air bersih</span><span><i style="background:#f97316"></i>Brine / reject</span><span><i style="background:#ef4444"></i>Unit di-bypass</span><span>Klik unit untuk detail · 3D: seret = putar, Shift+seret = geser</span></div></div>
+ <div class="card" id="info"></div>
+ <div class="card"><h3>✔ Status Kelayakan Irigasi</h3><div id="warn"></div><div class="fin" id="fin"></div></div>
+ <div class="card"><h3>📊 Perbandingan Sebelum vs Sesudah</h3><canvas id="ch" style="width:100%"></canvas></div>
+</div>
+</div>
+</div>
+<button id="fab">⚙ Kontrol</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),F=['tds','ec','na','cl','ca','mg'];
+const S={mode:'ro',view:'2d',tds:3200,ec:5000,na:780,cl:1300,ca:150,mg:90,flow:500,blend:40,eff:99.92,p:15,rec:75,gyp:300,coarse:1,carbon:1,cart:1,sand:1};
+const LOW={tds:150,ec:230,na:15,cl:20,ca:25,mg:8};
+const PRE={'Air Payau Ringan':{tds:1500,ec:2300,na:350,cl:520,ca:90,mg:50},'Air Salin Tinggi':{tds:8000,ec:12500,na:2400,cl:4200,ca:320,mg:210},'Air Limbah Pertanian':{tds:2200,ec:3400,na:300,cl:450,ca:180,mg:80}};
+const MODES={ro:['🧪 Reverse Osmosis','Menahan garam terlarut'],blend:['🔀 Pencampuran','Mengencerkan air salin'],gyp:['🌱 Gipsum (SAR)','Memperbaiki dampak Na⁺ di tanah'],int:['⚖ Terintegrasi','Bandingkan Jalur A vs B']};
+const MD={ro:'Air dipompa bertekanan tinggi melewati membran. Hasilnya permeat bersih dan reject (brine) pekat. Coba matikan filter karbon untuk melihat risiko fouling.',blend:'Air salin dicampur air bersalinitas rendah. Geser rasio campuran dan lihat EC serta SAR turun saat porsi air salin berkurang.',gyp:'Gipsum tidak menghilangkan Na⁺ dari air. Ia menyediakan Ca²⁺ yang menggantikan Na⁺ pada kompleks tanah. Atur dosisnya dan perhatikan SAR efektif.',int:'Jalur A murah (pengendapan sampai blending, penurunan moderat). Jalur B efektif (pra-olah lalu RO). Bandingkan hasil keduanya di bawah.'};
+const CTL=[['Komposisi Air Baku','ro blend gyp int',[['tds','TDS (mg/L)',0,40000,10],['ec','EC (µS/cm)',0,60000,10],['na','Na⁺ (mg/L)',0,10000,5],['cl','Cl⁻ (mg/L)',0,20000,10],['ca','Ca²⁺ (mg/L)',0,1500,1],['mg','Mg²⁺ (mg/L)',0,1500,1],['flow','Debit (L/jam)',10,5000,10]]],
+['Membran RO','ro int',[['eff','Efisiensi membran TDS (%)',80,99.99,.01],['p','Tekanan pompa (bar)',2,70,.5],['rec','Recovery permeat (%)',30,90,1]]],
+['Pencampuran','blend int',[['blend','Rasio air salin dalam campuran (%)',0,100,1]]],
+['Gipsum','gyp',[['gyp','Dosis gipsum CaSO₄·2H₂O (mg/L air irigasi)',0,3000,10]]]];
+const TG=[['ro','coarse','Filter kasar aktif'],['ro','carbon','Filter karbon aktif aktif'],['ro','cart','Cartridge filter aktif'],['int','sand','Filter pasir aktif']];
+// ---------- util
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixc=(a,b,t)=>{t=Math.max(0,Math.min(1,t));const A=rgb(a),B=rgb(b);return'#'+A.map((x,i)=>Math.round(x+(B[i]-x)*t).toString(16).padStart(2,'0')).join('')};
+const sar=c=>(c.na/23)/Math.sqrt(Math.max((c.ca/20+c.mg/12.15)/2,.01));
+const fx=(v,d=1)=>v>=1000?Math.round(v).toLocaleString('id-ID'):(+v).toFixed(v<10?2:d);
+function status(c){const e=c.ec/1000,s=sar(c),a=e<.7?0:e<3?1:2,b=s<3?0:s<9?1:2,l=Math.max(a,b);return{l,t:['Aman','Waspada','Bahaya'][l],sal:['Salinitas rendah','Salinitas sedang','Salinitas tinggi'][a],sod:['Sodisitas rendah','Sodisitas sedang','Sodisitas tinggi'][b],col:['var(--ok)','var(--wn)','var(--bad)'][l]}}
+// ---------- model
+let M;
+function model(){
+ const raw={};F.forEach(k=>raw[k]=+S[k]||0);
+ const ns=[],ls=[],fin=[],warn=[];let note='';
+ const n=(label,desc,c,col,row,kind,v,f)=>{ns.push({label,desc,c,col,row,kind,f:f??S.flow,clr:typeof v=='string'?v:mixc('#8b5a2b','#38bdf8',v)});return ns.length-1};
+ const L=(a,b)=>ls.push([a,b]);
+ const sc=(c,f)=>{const o={};F.forEach(k=>o[k]=c[k]*f);return o};
+ const mix=(a,b,r)=>{const o={};F.forEach(k=>o[k]=a[k]*r+b[k]*(1-r));return o};
+ const ro=(c,x)=>{const e=Math.min(.9999,S.eff/100*x),r=S.rec/100,kk={tds:e,ec:e,na:e,ca:e,mg:e,cl:Math.max(0,e-.0013)},P={},R={};F.forEach(k=>{P[k]=c[k]*(1-kk[k]);R[k]=Math.max(c[k],(c[k]-r*P[k])/(1-r))});return{P,R}};
+ const pf=c=>{const need=c.tds*.0007+5,f=Math.min(1,S.p/need);if(f<1)warn.push(`Tekanan ${S.p} bar kurang dari kebutuhan ±${need.toFixed(0)} bar (tekanan osmotik + margin): fluks & rejeksi turun.`);return f};
+ const r=S.rec/100,bl=S.blend/100;
+ if(S.mode=='ro'){
+  let foul=1;
+  if(!S.carbon){foul*=.7;warn.push('Filter karbon aktif di-bypass: klorin & bahan organik merusak membran RO (fouling dan degradasi).')}
+  if(!S.cart){foul*=.85;warn.push('Cartridge filter di-bypass: partikel halus berisiko menyumbat membran.')}
+  if(!S.coarse){foul*=.85;warn.push('Filter kasar di-bypass: pasir dan lumpur membebani filter hilir.')}
+  const {P,R}=ro(raw,foul*pf(raw));
+  const a=n('Air Baku','Sumber air dengan salinitas tinggi, keruh.',raw,0,0,'src',0);
+  const b=n('Bak Penampung','Menampung dan menstabilkan debit umpan.',raw,1,0,'tank',.15);
+  const c=n('Filter Kasar (Pasir & Kerikil)','Menghilangkan pasir, lumpur, dan kotoran besar.',raw,2,0,'sand',.45);
+  const d=n('Filter Karbon Aktif','Menghilangkan bahan organik dan senyawa yang dapat merusak membran.',raw,3,0,'carbon',.7);
+  const e=n('Cartridge Filter','Menyaring partikel halus (±5 µm) sebelum membran.',raw,3,1,'cart',.9);
+  const f=n('Pompa Tekanan Tinggi','Memberi tekanan melebihi tekanan osmotik. Tekanan: '+S.p+' bar.',raw,2,1,'pump',.9);
+  const g=n('Membran Reverse Osmosis','Garam dan ion terlarut tertahan; air bersih melewati membran. Rifai et al. (2024): Cl⁻ turun 99,79% dan TDS 99,92%.',raw,1,1,'ro',.9);
+  const h=n('Permeat (Air Bersih)','Air hasil, siap untuk irigasi atau diblending.',P,0,2,'perm','#38bdf8',S.flow*r);
+  const i=n('Reject / Brine','Konsentrat garam tinggi, perlu penanganan khusus.',R,2,2,'rej',mixc('#f97316','#7e22ce',R.tds/30000),S.flow*(1-r));
+  if(!S.coarse)ns[c].bad=1;if(!S.carbon)ns[d].bad=1;if(!S.cart)ns[e].bad=1;
+  L(a,b);L(b,c);L(c,d);L(d,e);L(e,f);L(f,g);L(g,h);L(g,i);
+  fin.push({l:'Air Baku',c:raw,col:'#b45309'},{l:'Permeat',c:P,col:'#0ea5e9'},{l:'Reject (Brine)',c:R,col:'#a855f7'});
+ }else if(S.mode=='blend'){
+  const m=mix(raw,LOW,bl);
+  const a=n('Air Salin (EC tinggi)','Air baku dengan EC tinggi.',raw,0,0,'src',.3,S.flow*bl);
+  const b=n('Air Bersalinitas Rendah','Sumber pengencer (TDS ±150 mg/L).',LOW,0,1,'src',1,S.flow*(1-bl));
+  const c=n('Tangki Pencampur + Pengadukan','Kedua air dicampur pada rasio '+S.blend+'% salin : '+(100-S.blend)+'% rendah, diaduk merata.',m,1,.5,'mix',.7,S.flow);
+  const d=n('Bak Penyimpanan','Menampung air campuran homogen.',m,2,.5,'tank',.85,S.flow);
+  const e=n('Air Irigasi','Air siap pakai.',m,3,.5,'out',.9,S.flow);
+  L(a,c);L(b,c);L(c,d);L(d,e);
+  fin.push({l:'Air Salin (awal)',c:raw,col:'#b45309'},{l:'Air Irigasi (campuran)',c:m,col:'#22c55e'});
+ }else if(S.mode=='gyp'){
+  const dis=Math.min(S.gyp,2400);if(S.gyp>2400)warn.push('Dosis melebihi kelarutan gipsum (±2400 mg/L): kelebihan tidak larut dalam air.');
+  const adj={...raw,ca:raw.ca+dis*.2326};
+  const tgt=2*Math.pow(raw.na/23/6,2),req=Math.max(0,tgt-(raw.ca/20+raw.mg/12.15)),rg=req*86.09;
+  note=`Dosis gipsum anjuran agar SAR ≤ 6: ±${fx(rg,0)} mg/L (≈ ${fx(rg*.005,2)} ton/ha per 5.000 m³ air). Dosis Anda ${S.gyp} mg/L ≈ ${fx(S.gyp*.005,2)} ton/ha. Rasio Na:Ca (meq) ${fx(raw.na/23/(raw.ca/20))} → ${fx(raw.na/23/(adj.ca/20))}.`;
+  const a=n('Analisis SAR Air','Menentukan tingkat risiko sodisitas. SAR = '+fx(sar(raw)),raw,0,0,'lab',0);
+  const b=n('Perhitungan Dosis Gipsum','Menghitung kebutuhan gipsum. '+note,raw,1,0,'lab',0);
+  const c=n('Penebaran Gipsum Pada Lahan','Gipsum ditebar merata di permukaan tanah.',raw,2,0,'field',0);
+  const d=n('Irigasi','Membantu Ca²⁺ larut ke dalam tanah (Ca²⁺ tambahan ±'+fx(dis*.2326)+' mg/L).',adj,3,0,'field',.6);
+  const e=n('Ion Ca²⁺ Menggantikan Na⁺','Pertukaran ion pada kompleks tanah: Ca²⁺ menggantikan Na⁺ yang terlepas ke air drainase.',adj,3,1,'field',.8);
+  const f=n('Perbaikan Struktur Tanah','Agregat tanah stabil, infiltrasi membaik.',adj,2,1,'field',1);
+  L(a,b);L(b,c);L(c,d);L(d,e);L(e,f);
+  fin.push({l:'Air irigasi (tanpa gipsum)',c:raw,col:'#b45309'},{l:'Larutan tanah + gipsum',c:adj,col:'#22c55e'});
+  note='Gipsum mengatasi dampak Na⁺ terhadap tanah, bukan menghilangkan Na⁺ dari air. '+note;
+ }else{
+  const pre=sc(raw,.93);
+  if(!S.sand)warn.push('Filter pasir di-bypass: partikel koloid meningkatkan risiko fouling RO pada Jalur B.');
+  const A=mix(pre,LOW,bl),{P}=ro(pre,(S.sand?1:.85)*pf(pre));
+  const path=(R0,tag,last)=>{const o=[];const nm=['Air Baku','Kolam Pengendapan','Koagulasi-Flokulasi','Sedimentasi'],ds=['Sumber air.','Padatan kasar mengendap.','Koagulan membentuk flok.','Flok diendapkan.'],kd=['src','pond','coag','sed'],vv=[0,.2,.4,.55];
+   nm.forEach((x,i)=>o.push(n(x+' ('+tag+')',ds[i],i?pre:raw,i,R0,kd[i],vv[i])));return o};
+  const pa=path(0,'A'),pb=path(2,'B');
+  const a4=n('Filtrasi Pasir (A)','Menyaring partikel tersuspensi.',pre,3,1,'sand',.7),a5=n('Bak Penampung (A)','Menampung air olahan.',pre,2,1,'tank',.75),a6=n('Pencampuran Air Bersalinitas Rendah (A)','Diencerkan dengan air tawar pada rasio '+S.blend+'% salin.',A,1,1,'mix',.85),a7=n('Air Irigasi (A)','Jalur biaya rendah: penurunan TDS, Na, Cl, EC moderat dan bergantung air pembilas.',A,0,1,'out',.9);
+  const b4=n('Filter Pasir (B)','Pra-olah sebelum RO.',pre,3,3,'sand',.7),b5=n('Reverse Osmosis (B)','Menahan garam terlarut.',pre,2,3,'ro',.8),b6=n('Bak Penampung (B)','Menampung permeat.',P,1,3,'tank','#38bdf8'),b7=n('Air Irigasi (B)','Jalur efektivitas tinggi.',P,0,3,'out','#38bdf8');
+  if(!S.sand)ns[b4].bad=1;
+  [[pa[0],pa[1]],[pa[1],pa[2]],[pa[2],pa[3]],[pa[3],a4],[a4,a5],[a5,a6],[a6,a7],[pb[0],pb[1]],[pb[1],pb[2]],[pb[2],pb[3]],[pb[3],b4],[b4,b5],[b5,b6],[b6,b7]].forEach(x=>L(...x));
+  fin.push({l:'Air Baku',c:raw,col:'#b45309'},{l:'Jalur A (biaya rendah)',c:A,col:'#22c55e'},{l:'Jalur B (efektivitas tinggi)',c:P,col:'#0ea5e9'});
+ }
+ fin.forEach(x=>{x.s=status(x.c);x.sar=sar(x.c);if(x.l!='Reject (Brine)'&&x.c.ec<200&&x.sar>3)warn.push(`${x.l}: EC sangat rendah dengan SAR ${fx(x.sar)} menurunkan infiltrasi tanah. Tambahkan Ca²⁺ (gipsum) atau blending.`)});
+ return{ns,ls,fin,warn,note};
+}
+// ---------- controls
+function buildCtl(){
+ const ct=$('#ctl');
+ $('#pre').innerHTML='<div class="sub">Preset kondisi air</div>';
+ Object.keys(PRE).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.style.margin='3px 3px 0 0';b.onclick=()=>{Object.assign(S,PRE[k]);syncCtl();upd()};$('#pre').appendChild(b)});
+ CTL.forEach(([t,ms,items])=>{const g=document.createElement('div');g.className='g';g.dataset.m=ms;g.innerHTML='<h3>'+t+'</h3>';
+  items.forEach(([k,l,mn,mx,st])=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<label>${l}</label><input type="range" min="${mn}" max="${mx}" step="${st}" data-k="${k}"><input type="number" step="${st}" data-k="${k}">`;g.appendChild(r)});
+  TG.filter(x=>t=='Komposisi Air Baku'?false:(t=='Membran RO'?x[0]=='ro':t=='Pencampuran'?x[0]=='int':false)).forEach(([m,k,l])=>{const d=document.createElement('label');d.className='tg';d.innerHTML=`<input type="checkbox" data-t="${k}"> ${l}`;g.appendChild(d)});
+  ct.appendChild(g)});
+ ct.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S[k]=+e.target.value;ct.querySelectorAll(`[data-k="${k}"]`).forEach(x=>{if(x!==e.target)x.value=S[k]})}if(e.target.dataset.t)S[e.target.dataset.t]=e.target.checked?1:0;upd()});
+ syncCtl();
+}
+function syncCtl(){document.querySelectorAll('[data-k]').forEach(x=>x.value=S[x.dataset.k]);document.querySelectorAll('[data-t]').forEach(x=>x.checked=!!S[x.dataset.t])}
+function showGroups(){document.querySelectorAll('#ctl .g[data-m]').forEach(g=>g.style.display=g.dataset.m.split(' ').includes(S.mode)?'':'none')}
+const mb=$('#modes');Object.entries(MODES).forEach(([k,v])=>{const b=document.createElement('button');b.innerHTML=v[0]+'<small>'+v[1]+'</small>';b.dataset.m=k;b.onclick=()=>{S.mode=k;sel=0;upd(true)};mb.appendChild(b)});
+$('#b2').onclick=()=>setView('2d');$('#b3').onclick=()=>setView('3d');
+function setView(v){S.view=v;$('#b2').classList.toggle('on',v=='2d');$('#b3').classList.toggle('on',v=='3d');$('#w2').hidden=v!='2d';$('#v3').hidden=v!='3d';$('#zb2').hidden=v!='2d';if(v=='3d'){init3();rs3()}}
+// ---------- panels
+function kpi(){const r=M.fin[0];$('#mdesc').textContent=MD[S.mode];const dl=(a,b,inv)=>{const d=a?(b-a)/a*100:0,good=inv?d>0:d<0;return'<i style="color:'+(Math.abs(d)<1?'var(--mt)':good?'var(--ok)':'var(--bad)')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(0)+'%</i>'};
+ $('#kpi').innerHTML=M.fin.slice(1).map(x=>'<div class="k" style="--kc:'+x.s.col+'"><h4><span>'+x.l+'</span><span class="chip" style="background:'+x.s.col+'">'+x.s.t+'</span></h4><div class="km"><div><b>'+fx(x.sar)+'</b><span>SAR</span><br>'+dl(sar(r.c),x.sar)+'</div><div><b>'+fx(x.c.ec/1000,2)+'</b><span>EC dS/m</span><br>'+dl(r.c.ec,x.c.ec)+'</div><div><b>'+fx(x.c.tds,0)+'</b><span>TDS mg/L</span><br>'+dl(r.c.tds,x.c.tds)+'</div></div><div class="sub" style="margin-top:6px">'+x.s.sal+' · '+x.s.sod+' (vs air baku)</div></div>').join('')}
+let sel=0,lastKey='';
+function upd(force){
+ M=model();showGroups();
+ mb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.mode));
+ $('#warn').innerHTML=M.warn.map(w=>'<div class="warn">⚠ '+w+'</div>').join('')+(M.note&&S.mode!='gyp'?'<div class="warn info">'+M.note+'</div>':'')+(S.mode=='gyp'?'<div class="warn info">'+M.note+'</div>':'');
+ $('#fin').innerHTML=M.fin.map(x=>`<div><b style="color:${x.col}">■</b> <b>${x.l}</b> <span class="chip" style="background:${x.s.col}">${x.s.t}</span><table><tr><td>TDS</td><td>${fx(x.c.tds)} mg/L</td></tr><tr><td>EC</td><td>${fx(x.c.ec/1000,2)} dS/m</td></tr><tr><td>Na⁺ / Cl⁻</td><td>${fx(x.c.na)} / ${fx(x.c.cl)} mg/L</td></tr><tr><td>Ca²⁺ / Mg²⁺</td><td>${fx(x.c.ca)} / ${fx(x.c.mg)} mg/L</td></tr><tr><td><b>SAR</b></td><td><b>${fx(x.sar)}</b></td></tr></table><div class="sub">${x.s.sal} · ${x.s.sod}</div></div>`).join('');
+ card();chart();kpi();
+ const key=S.mode+M.ns.length;if(key!=lastKey){lastKey=key;if(T)build3();}
+}
+function card(){const nd=M.ns[Math.min(sel,M.ns.length-1)],c=nd.c,s=status(c);
+ $('#info').innerHTML=`<h3>Detail unit</h3><b>${nd.label}</b> ${nd.bad?'<span class="chip" style="background:var(--bad)">Bypass / berisiko</span>':''}<div class="sub" style="margin:2px 0 6px">${nd.desc}</div><table><tr><th>Parameter</th><th>Nilai di titik ini</th><th>meq/L</th></tr><tr><td>TDS</td><td>${fx(c.tds)} mg/L</td><td></td></tr><tr><td>EC</td><td>${fx(c.ec,0)} µS/cm</td><td></td></tr><tr><td>Na⁺</td><td>${fx(c.na)} mg/L</td><td>${fx(c.na/23)}</td></tr><tr><td>Cl⁻</td><td>${fx(c.cl)} mg/L</td><td>${fx(c.cl/35.45)}</td></tr><tr><td>Ca²⁺</td><td>${fx(c.ca)} mg/L</td><td>${fx(c.ca/20)}</td></tr><tr><td>Mg²⁺</td><td>${fx(c.mg)} mg/L</td><td>${fx(c.mg/12.15)}</td></tr><tr><td>SAR</td><td><b>${fx(sar(c))}</b></td><td><span class="chip" style="background:${s.col}">${s.t}</span></td></tr><tr><td>Debit</td><td>${fx(nd.f,0)} L/jam</td><td></td></tr></table>`}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function chart(){const cv=$('#ch'),W=cv.parentElement.clientWidth-24||600,H=250,d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);x.clearRect(0,0,W,H);
+ const mets=[['TDS mg/L',c=>c.tds],['EC dS/m',c=>c.ec/1000],['Na⁺ mg/L',c=>c.na],['Cl⁻ mg/L',c=>c.cl],['SAR',sar]],gw=W/5,tx=css('--tx'),mt=css('--mt');
+ x.font='11px system-ui';let lx=4;M.fin.forEach(f=>{x.fillStyle=f.col;x.fillRect(lx,4,10,10);x.fillStyle=tx;x.textAlign='left';x.fillText(f.l,lx+14,13);lx+=x.measureText(f.l).width+30});
+ mets.forEach(([t,fn],i)=>{const vals=M.fin.map(f=>fn(f.c)),mx=Math.max(...vals,1e-9),bw=Math.min(26,(gw-16)/M.fin.length-4);
+  vals.forEach((v,j)=>{const h=(v/mx)*(H-90),bx=i*gw+8+j*(bw+4);x.fillStyle=M.fin[j].col;x.fillRect(bx,H-40-h,bw,h);x.fillStyle=tx;x.textAlign='center';x.font='9px system-ui';x.fillText(fx(v),bx+bw/2,H-44-h)});
+  x.fillStyle=mt;x.font='11px system-ui';x.textAlign='center';x.fillText(t,i*gw+gw/2,H-20)})}
+// ---------- 2D
+const c2=$('#c2'),g2=c2.getContext('2d');let RH=116,CW=160,W2=700;
+const pg=(c,r)=>[(c+.5)*CW,(r+.5)*RH+8];
+const gpath=l=>{const a=M.ns[l[0]],b=M.ns[l[1]],p=[[a.col,a.row]];if(a.col!=b.col&&a.row!=b.row)p.push([a.col,b.row]);p.push([b.col,b.row]);return p};
+const lcol=l=>{const a=M.ns[l[0]],b=M.ns[l[1]];return(b.kind=='rej'||b.kind=='perm')?b.clr:a.clr};
+function along(pts,t){let tot=0;const ds=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ds.push(d);tot+=d}let q=t*tot;for(let i=0;i<ds.length;i++){if(q<=ds[i]||i==ds.length-1){const u=ds[i]?Math.min(1,q/ds[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*u,pts[i][1]+(pts[i+1][1]-pts[i][1])*u]}q-=ds[i]}}
+function wrap(t,w){const out=[];let cur='';t.split(' ').forEach(s=>{if(cur&&g2.measureText(cur+' '+s).width>w){out.push(cur);cur=s}else cur=cur?cur+' '+s:s});out.push(cur);return out.slice(0,3)}
+function draw2(tm){
+ if(!M)return;const rows=Math.max(...M.ns.map(n=>n.row))+1;W2=Math.max($('#w2').clientWidth,680);CW=W2/4;const H=rows*RH+20,d=devicePixelRatio||1,z=Z2;
+ if(c2.width!=Math.round(W2*d*z)||c2.height!=Math.round(H*d*z)){c2.width=Math.round(W2*d*z);c2.height=Math.round(H*d*z);c2.style.width=W2*z+'px';c2.style.height=H*z+'px'}
+ g2.setTransform(d*z,0,0,d*z,0,0);g2.clearRect(0,0,W2,H);
+ const tx=css('--tx'),pn=css('--pn'),bd=css('--bd');
+ M.ls.forEach(l=>{const pts=gpath(l).map(p=>pg(...p)),col=lcol(l);g2.lineJoin='round';g2.strokeStyle=bd;g2.lineWidth=11;g2.beginPath();pts.forEach((p,i)=>i?g2.lineTo(...p):g2.moveTo(...p));g2.stroke();g2.strokeStyle=col;g2.globalAlpha=.55;g2.lineWidth=7;g2.stroke();g2.globalAlpha=1;
+  let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);const cnt=Math.max(2,Math.round(len/26)),sp=.00012*(.4+Math.min(2,M.ns[l[0]].f/500))*300/Math.max(len,80)*3;
+  g2.fillStyle='#fff';for(let i=0;i<cnt;i++){const t=((tm*sp+i/cnt)%1),p=along(pts,t);g2.beginPath();g2.arc(p[0],p[1],2.6,0,7);g2.fill()}});
+ g2.textAlign='center';
+ M.ns.forEach((nd,i)=>{const[x,y]=pg(nd.col,nd.row),w=CW*.8,h=62;nd.r=[x-w/2,y-h/2,w,h];
+  g2.fillStyle=pn;g2.strokeStyle=nd.bad?css('--bad'):i==sel?css('--ac'):bd;g2.lineWidth=i==sel||nd.bad?2.5:1.2;g2.beginPath();g2.roundRect?g2.roundRect(x-w/2,y-h/2,w,h,9):g2.rect(x-w/2,y-h/2,w,h);g2.fill();g2.stroke();
+  g2.fillStyle=nd.clr;g2.fillRect(x-w/2+6,y-h/2+5,w-12,4);
+  g2.fillStyle=tx;g2.font='600 11px system-ui';wrap(nd.label,w-10).forEach((s,j)=>g2.fillText(s,x,y-h/2+22+j*12));
+  g2.font='10px system-ui';g2.fillStyle=css('--mt');g2.fillText(`TDS ${fx(nd.c.tds,0)} · SAR ${fx(sar(nd.c))}`,x,y+h/2-6)});
+}
+c2.addEventListener('click',e=>{if(window.mv2>6)return;const b=c2.getBoundingClientRect(),x=(e.clientX-b.left)/Z2,y=(e.clientY-b.top)/Z2;M.ns.forEach((n,i)=>{const r=n.r;if(r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]){sel=i;card()}})});
+// ---------- 3D
+let T,R3,SC,CAM,GRP,PTS,RING,RC,FAIL=0,LBL=[],U3=[],K3=[],PP=[],SIG='',orb={th:.6,ph:1.0,d:30,px:0,pz:0};
+const wx=c=>(c-1.5)*5,wz=r=>(r-1.5)*5;
+function init3(){if(T||FAIL||typeof THREE=='undefined')return;const el=$('#v3');
+ try{R3=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){FAIL=1;el.insertAdjacentHTML('beforeend','<p style="padding:16px">WebGL tidak tersedia di perangkat ini.</p>');return}
+ T=THREE;R3.setPixelRatio(Math.min(devicePixelRatio||1,2));el.insertBefore(R3.domElement,el.firstChild);
+ SC=new T.Scene();CAM=new T.PerspectiveCamera(45,1,.1,300);RC=new T.Raycaster();
+ SC.add(new T.HemisphereLight(0xffffff,0x64748b,.95));const dl=new T.DirectionalLight(0xffffff,.7);dl.position.set(12,24,10);SC.add(dl);
+ const fl=new T.Mesh(new T.CircleGeometry(30,48),new T.MeshStandardMaterial({color:0x94a3b8,transparent:true,opacity:.25,roughness:1}));fl.rotation.x=-Math.PI/2;SC.add(fl);
+ const gr=new T.GridHelper(60,30,0x64748b,0x94a3b8);gr.material.transparent=true;gr.material.opacity=.25;gr.position.y=.02;SC.add(gr);
+ RING=new T.Mesh(new T.TorusGeometry(2,.07,8,48),new T.MeshBasicMaterial({color:0x0ea5e9}));RING.rotation.x=Math.PI/2;RING.position.y=.06;SC.add(RING);
+ let dr=0,lp=null,mv=0;const cv=R3.domElement;
+ const ptr=new Map();let pd=0;const dist=()=>{const a=[...ptr.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+ cv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);dr=1;mv=0;lp=[e.clientX,e.clientY];if(ptr.size==2)pd=dist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ const upf=e=>{const was=ptr.size;ptr.delete(e.pointerId);if(!ptr.size){dr=0;if(mv<5&&was==1&&e.type=='pointerup')pick(e)}else{const a=[...ptr.values()][0];lp=[a[0],a[1]]}pd=0};
+ cv.addEventListener('pointerup',upf);cv.addEventListener('pointercancel',upf);
+ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size==2){const d=dist();if(pd>0)orb.d=Math.max(8,Math.min(60,orb.d*pd/d));pd=d;mv+=10;return}
+  if(!dr)return;const dx=e.clientX-lp[0],dy=e.clientY-lp[1];lp=[e.clientX,e.clientY];mv+=Math.abs(dx)+Math.abs(dy);
+  if(e.shiftKey||e.buttons==2){const k=.04*orb.d/30;orb.px+=(-dx*Math.cos(orb.th)-dy*Math.sin(orb.th))*k;orb.pz+=(dx*Math.sin(orb.th)-dy*Math.cos(orb.th))*k}
+  else{orb.th-=dx*.008;orb.ph=Math.max(.15,Math.min(1.5,orb.ph-dy*.008))}});
+ cv.addEventListener('wheel',e=>{e.preventDefault();orb.d=Math.max(8,Math.min(60,orb.d*(1+e.deltaY*.001)))},{passive:false});
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ $('#zi').onclick=()=>orb.d=Math.max(8,orb.d*.85);$('#zo').onclick=()=>orb.d=Math.min(60,orb.d*1.18);
+ addEventListener('resize',rs3);build3();rs3()}
+function pick(e){if(!GRP)return;const r=R3.domElement.getBoundingClientRect();RC.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),CAM);
+ const h=RC.intersectObjects(U3.map(u=>u.g),true).find(x=>x.object.userData.i!=null);if(h){sel=h.object.userData.i;card()}}
+function rs3(){if(!R3)return;const el=$('#v3'),w=el.clientWidth,h=el.clientHeight;R3.setSize(w,h);CAM.aspect=w/h;CAM.updateProjectionMatrix()}
+function unit(k){const g=new T.Group(),W=[],o={g,W,prop:null,spd:1};
+ const MT=(c,op,m,r)=>new T.MeshStandardMaterial({color:c,transparent:op!=null&&op<1,opacity:op==null?1:op,metalness:m==null?.3:m,roughness:r==null?.5:r});
+ const mesh=(geo,mt,x,y,z,rx,rz)=>{const m=new T.Mesh(geo,mt);m.position.set(x||0,y||0,z||0);if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;g.add(m);return m};
+ const cy=(a,b,h,mt,x,y,z,rx,rz)=>mesh(new T.CylinderGeometry(a,b,h,32),mt,x,y,z,rx,rz);
+ const bx=(w,h,d,mt,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),mt,x,y,z);
+ const wat=(r,h,y,op)=>{const m=MT(0x38bdf8,op||.85,.1,.2);W.push(m);cy(r,r,h,m,0,y);return m};
+ const st=MT(0x94a3b8,1,.7,.35),dk=MT(0x334155,1,.5,.5),bl=MT(0x1d4ed8,1,.5,.4),gl=MT(0xbfdbfe,.22,.1,.1);
+ const legs=(r,h)=>[0,1,2,3].forEach(i=>{const a=i*Math.PI/2+Math.PI/4;cy(.07,.07,h,st,Math.cos(a)*r,h/2,Math.sin(a)*r)});
+ const rim=(r,y,c)=>mesh(new T.TorusGeometry(r,.07,8,40),MT(c,1,.5,.4),0,y,0,Math.PI/2);
+ if(['tank','out','perm','src','rej'].includes(k)){legs(1.1,.5);cy(1.4,1.4,.12,dk,0,.5);cy(1.3,1.3,2,gl,0,1.56);wat(1.22,1.6,1.36);rim(1.3,2.56,{tank:0x64748b,out:0x22c55e,perm:0x0ea5e9,src:0x92643a,rej:0xf97316}[k]);bx(.08,2.1,.3,st,1.38,1.5,0);if(k=='tank')cy(1.3,1.3,.08,MT(0x64748b,.45),0,2.55)}
+ else if(k=='pond'){bx(3.4,.5,2.8,MT(0x6b4f2a,1,0,1),0,.25,0);const m=MT(0x38bdf8,.9,.1,.15);W.push(m);bx(2.9,.06,2.3,m,0,.53,0)}
+ else if(k=='sand'||k=='carbon'){legs(.7,.5);cy(.85,.85,2.2,st,0,1.6);mesh(new T.SphereGeometry(.85,24,12,0,Math.PI*2,0,Math.PI/2),st,0,2.7);mesh(new T.SphereGeometry(.85,24,12,0,Math.PI*2,0,Math.PI/2),st,0,.5,0,Math.PI);
+  cy(.87,.87,.9,MT(k=='sand'?0xd6b36a:0x1f2937,.92,.1,.9),0,1.5);cy(.1,.1,.5,dk,0,3.65);rim(.28,3.9,0xef4444)}
+ else if(k=='cart'){bx(1.8,.12,1,dk,0,.5,0);[-.5,.5].forEach(x=>{cy(.4,.4,1.8,MT(0xe2e8f0,1,.3,.4),x,1.45);cy(.46,.46,.2,bl,x,2.45);cy(.46,.46,.15,bl,x,.6);cy(.05,.05,.3,st,x,2.65)})}
+ else if(k=='pump'){bx(2.2,.2,1.2,dk,0,.1,0);cy(.46,.46,1.2,bl,-.5,.7,0,0,Math.PI/2);for(let i=0;i<4;i++)cy(.5,.5,.05,st,-.9+i*.25,.7,0,0,Math.PI/2);cy(.6,.6,.4,st,.55,.75,0,0,Math.PI/2);cy(.17,.17,.8,st,.55,1.3,0);mesh(new T.SphereGeometry(.14,12,8),MT(0xf59e0b),.55,1.75,0);o.prop=cy(.2,.2,.08,dk,-1.12,.7,0,0,Math.PI/2);o.spd=6}
+ else if(k=='ro'){bx(3.8,.15,2.2,dk,0,.4,0);[[-.5,.95],[.5,.95],[0,1.65]].forEach(([z,y])=>{cy(.38,.38,3.4,MT(0x2563eb,1,.5,.3),0,y,z,0,Math.PI/2);[-1.7,1.7].forEach(x=>cy(.43,.43,.2,dk,x,y,z,0,Math.PI/2));[-.9,0,.9].forEach(x=>cy(.4,.4,.08,st,x,y,z,0,Math.PI/2))});[-1.5,1.5].forEach(x=>[-.9,.9].forEach(z=>cy(.06,.06,.4,st,x,.2,z)))}
+ else if(k=='mix'){cy(1.2,1.2,.12,dk,0,.5);cy(1.2,1.2,2.2,gl,0,1.6);wat(1.14,1.8,1.4,.7);rim(1.2,2.7,0x38bdf8);bx(2.8,.12,.25,st,0,2.85,0);cy(.25,.25,.5,bl,0,3.2);const p=new T.Group();p.position.y=1.9;g.add(p);const sh=new T.Mesh(new T.CylinderGeometry(.04,.04,2,8),st);sh.position.y=-.1;p.add(sh);for(let i=0;i<3;i++){const b=new T.Mesh(new T.BoxGeometry(.8,.07,.25),dk);b.position.set(Math.cos(i*2.09)*.4,-1.1,Math.sin(i*2.09)*.4);b.rotation.y=-i*2.09;b.rotation.z=.3;p.add(b)}o.prop=p;o.spd=5}
+ else if(k=='coag'){cy(1,1,.1,dk,0,.5);cy(1,1,2,gl,0,1.5);wat(.94,1.6,1.3,.75);rim(1,2.5,0xa78bfa);const p=new T.Group();p.position.y=1.6;g.add(p);const sh=new T.Mesh(new T.CylinderGeometry(.04,.04,2,8),st);p.add(sh);[1,-1].forEach(s=>{const b=new T.Mesh(new T.BoxGeometry(.7,.5,.06),dk);b.position.set(s*.4,-.3,0);p.add(b)});o.prop=p;o.spd=1.5;cy(.35,.35,.9,MT(0xa78bfa,1,.2,.5),1.7,.45,.9)}
+ else if(k=='sed'){cy(1.45,1.45,1.1,MT(0x94a3b8,.5,.3,.6),0,.55);wat(1.38,.85,.55,.9);cy(.35,.4,.9,st,0,.9);bx(3,.1,.3,st,0,1.2,0);const p=new T.Group();p.position.y=.7;g.add(p);const a=new T.Mesh(new T.BoxGeometry(2.6,.06,.1),dk);p.add(a);o.prop=p;o.spd=.8}
+ else if(k=='lab'){bx(2,1.2,1.6,MT(0xe2e8f0,1,.1,.7),0,.6,0);mesh(new T.ConeGeometry(1.6,.7,4),MT(0xb91c1c,1,.1,.8),0,1.55,0).rotation.y=Math.PI/4;bx(.5,.45,.05,MT(0x38bdf8,.8),-.5,.8,.82);bx(.5,.8,.05,dk,.5,.4,.82)}
+ else{bx(3.4,.3,2.8,MT(0x7a4a24,1,0,1),0,.15,0);const gm=MT(0x4ade80,1,0,.8);[-.9,-.3,.3,.9].forEach(z=>[-1.2,-.6,0,.6,1.2].forEach(x=>mesh(new T.ConeGeometry(.14,.5,6),gm,x,.55,z)))}
+ g.traverse(m=>{if(m.isMesh)m.userData.own=1});return o}
+function build3(){if(!T||!M)return;
+ if(GRP){SC.remove(GRP);GRP.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+ LBL.forEach(l=>l.remove());LBL=[];GRP=new T.Group();SC.add(GRP);
+ U3=M.ns.map((n,i)=>{const u=unit(n.kind);u.g.position.set(wx(n.col),0,wz(n.row));u.g.traverse(o=>o.userData.i=i);GRP.add(u.g);const d=document.createElement('div');d.className='lb';$('#v3').appendChild(d);LBL.push(d);return u});
+ PP=[];K3=[];const up=new T.Vector3(0,1,0);
+ const tube=(a,b,r,mt)=>{const d=a.distanceTo(b),m=new T.Mesh(new T.CylinderGeometry(r,r,d,12),mt);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,b.clone().sub(a).normalize());GRP.add(m);return m};
+ const shell=new T.MeshStandardMaterial({color:0xcbd5e1,transparent:true,opacity:.38,metalness:.3,roughness:.2}),stl=new T.MeshStandardMaterial({color:0x94a3b8,metalness:.7,roughness:.35});
+ M.ls.forEach((l,li)=>{const g0=gpath(l).map(p=>new T.Vector3(wx(p[0]),1.2,wz(p[1])));
+  const t=(a,b)=>{const dir=b.clone().sub(a).normalize();return a.clone().add(dir.multiplyScalar(1.1))};
+  const pts=g0.slice();pts[0]=t(g0[0],g0[1]);pts[pts.length-1]=t(g0[g0.length-1],g0[g0.length-2]);
+  const core=new T.MeshStandardMaterial({color:0x38bdf8,roughness:.2});K3.push(core);let len=0;
+  for(let i=1;i<pts.length;i++){len+=pts[i].distanceTo(pts[i-1]);tube(pts[i-1],pts[i],.2,shell);tube(pts[i-1],pts[i],.12,core)}
+  pts.forEach((p,i)=>{const s=new T.Mesh(new T.SphereGeometry(i&&i<pts.length-1?.21:.17,12,8),i&&i<pts.length-1?core:stl);s.position.copy(p);GRP.add(s);if(i==0||i==pts.length-1){const q=pts[i?i-1:1],f=new T.Mesh(new T.CylinderGeometry(.3,.3,.1,16),stl);f.position.copy(p);f.quaternion.setFromUnitVectors(up,q.clone().sub(p).normalize());GRP.add(f)}});
+  const p2=pts.map(v=>[v.x,v.z]),cnt=Math.max(3,Math.round(len/1.2));for(let i=0;i<cnt;i++)PP.push({li,p2,o:i/cnt,len})});
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(PP.length*3),3));geo.setAttribute('color',new T.BufferAttribute(new Float32Array(PP.length*3),3));
+ PTS=new T.Points(geo,new T.PointsMaterial({size:.3,vertexColors:true}));PTS.frustumCulled=false;GRP.add(PTS);
+ SIG=S.mode+'|'+M.ns.length+'|'+M.ls.length;orb.d=S.mode=='int'?36:28}
+function draw3(tm){if(!T||!M)return;if(!GRP||SIG!=S.mode+'|'+M.ns.length+'|'+M.ls.length)build3();
+ const pa=PTS.geometry.attributes.position,ca=PTS.geometry.attributes.color,col=new T.Color();
+ PP.forEach((p,i)=>{const l=M.ls[p.li];if(!l)return;const sp=.00005*(.4+Math.min(2,M.ns[l[0]].f/500))*(14/Math.max(p.len,5)),q=along(p.p2,(tm*sp+p.o)%1);pa.setXYZ(i,q[0],1.2,q[1]);col.set(lcol(l));col.lerp(new T.Color(0xffffff),.35);ca.setXYZ(i,col.r,col.g,col.b)});
+ pa.needsUpdate=true;ca.needsUpdate=true;
+ M.ls.forEach((l,li)=>K3[li]&&K3[li].color.set(lcol(l)));
+ U3.forEach((u,i)=>{const n=M.ns[i];if(!n)return;u.W.forEach(m=>m.color.set(n.clr));if(u.prop)u.prop.rotation.y=tm*.002*u.spd});
+ const sn=M.ns[Math.min(sel,M.ns.length-1)];RING.position.x=wx(sn.col);RING.position.z=wz(sn.row);RING.visible=true;
+ const e=orb;CAM.position.set(e.px+e.d*Math.sin(e.ph)*Math.sin(e.th),e.d*Math.cos(e.ph),e.pz+e.d*Math.sin(e.ph)*Math.cos(e.th));CAM.lookAt(e.px,0,e.pz);
+ const W=$('#v3').clientWidth,H=$('#v3').clientHeight;
+ M.ns.forEach((n,i)=>{const d=LBL[i];if(!d)return;const v=new T.Vector3(wx(n.col),3.9,wz(n.row)).project(CAM);d.style.left=((v.x+1)/2*W)+'px';d.style.top=((1-v.y)/2*H)+'px';d.style.border='1px solid '+(n.bad?'var(--bad)':i==sel?'var(--ac)':'var(--bd)');d.innerHTML='<b>'+n.label.replace(/ \(.*\)$/,'')+'</b><br>TDS '+fx(n.c.tds,0)+' · Na '+fx(n.c.na,0)+' · Cl '+fx(n.c.cl,0)+'<br>SAR '+fx(sar(n.c))});
+ R3.render(SC,CAM)}
+function loop(t){requestAnimationFrame(loop);try{S.view=='2d'?draw2(t):draw3(t)}catch(e){if(!window.__e){window.__e=1;console.error(e)}}}
+let Z2=1;
+function setZ(z){const w=$('#w2'),o=Z2;Z2=Math.max(.7,Math.min(3,z));if(o==Z2)return;const k=Z2/o,cx=w.scrollLeft+w.clientWidth/2,cy=w.scrollTop+w.clientHeight/2;draw2(performance.now());w.scrollLeft=cx*k-w.clientWidth/2;w.scrollTop=cy*k-w.clientHeight/2}
+(()=>{const w=$('#w2'),pt=new Map();let pd=0;window.mv2=0;const dd=()=>{const a=[...pt.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+ w.addEventListener('pointerdown',e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);window.mv2=0;if(pt.size==2)pd=dd()});
+ w.addEventListener('pointermove',e=>{const pv=pt.get(e.pointerId);if(!pv)return;pt.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pt.size==2){const d=dd();if(pd>0)setZ(Z2*d/pd);pd=d;window.mv2+=10}
+  else if(e.pointerType=='touch'){const dx=e.clientX-pv[0],dy=e.clientY-pv[1];w.scrollLeft-=dx;w.scrollTop-=dy;window.mv2+=Math.abs(dx)+Math.abs(dy)}});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>w.addEventListener(t,e=>{pt.delete(e.pointerId);pd=0}));
+ w.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(Z2*(1-e.deltaY*.01))}},{passive:false});
+ $('#z2i').onclick=()=>setZ(Z2*1.25);$('#z2o').onclick=()=>setZ(Z2/1.25)})();
+const viz=$('#viz');
+function fs(on){viz.classList.toggle('fs',on);document.body.classList.toggle('fsl',on);$('#fsb').textContent=on?'✕ Keluar layar penuh':'⛶ Layar penuh';
+ try{if(on&&viz.requestFullscreen)viz.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}
+ setTimeout(()=>{rs3();if(M)draw2(performance.now())},80)}
+$('#fsb').onclick=()=>fs(!viz.classList.contains('fs'));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&viz.classList.contains('fs'))fs(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&viz.classList.contains('fs'))fs(false)});
+new ResizeObserver(()=>rs3()).observe($('#v3'));
+const ub=$('#ui'),fab=$('#fab');
+function setUI(m){document.body.dataset.ui=m;{const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content=(m=='desktop'&&screen.width<1000)?'width=1100':'width=device-width, initial-scale=1, viewport-fit=cover'}ub.textContent=m=='mobile'?'📱 Mode Mobile':'🖥 Mode Desktop';$('#ctl').classList.remove('open');fab.textContent='⚙ Kontrol';setTimeout(()=>{rs3();if(M){chart();draw2(performance.now())}},60)}
+ub.onclick=()=>setUI(document.body.dataset.ui=='mobile'?'desktop':'mobile');
+fab.onclick=()=>{const o=$('#ctl').classList.toggle('open');fab.textContent=o?'✕ Tutup':'⚙ Kontrol'};
+buildCtl();upd(true);setUI(innerWidth<820?'mobile':'desktop');new ResizeObserver(()=>{if(M)chart()}).observe(document.body);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
