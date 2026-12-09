@@ -26,12 +26,6 @@ python3 -m http.server 8000
 
 Three.js (r128) dimuat dari cdnjs, jadi tampilan 3D membutuhkan koneksi internet.
 
-## Deploy ke GitHub Pages
-
-1. Push repo ke GitHub.
-2. Buka **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Workflow `.github/workflows/pages.yml` akan menerbitkan situs otomatis setiap push ke `main`.
-
 ## Catatan model
 
 Ini model edukatif yang disederhanakan, bukan alat desain. Asumsi: recovery RO 75%, air bersalinitas rendah TDS 150 mg/L dan EC 230 µS/cm, serta penurunan TDS sekitar 7% pada pra-olah Jalur A/B. Ambang status memakai penyederhanaan pedoman FAO (EC 0,7 dan 3 dS/m; SAR 3 dan 9).
